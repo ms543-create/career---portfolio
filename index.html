@@ -1,102 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Momo Sacko | Forward-Deployed Engineering Portfolio</title>
-  <meta name="description" content="NJIT BIS student exploring forward-deployed engineering through research, application design and verified project evidence." />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo Sacko | Forward-Deployed Engineering Portfolio</title>
+<meta name="description" content="Student projects connecting user needs, software decisions and checked outcomes.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css">
+<script src="layout.js" defer></script>
 </head>
 <body>
-  <header class="container">
-    <nav class="nav">
-      <div class="logo">Momo Sacko</div>
-      <div class="links">
-        <a href="career-research.html#plan">Career Research &amp; Plan</a>
-        <a href="#case-studies">Case Studies</a>
-        <a href="https://ms543-create.github.io/is218-game-ai-lab/">AI Game Research</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <section class="hero">
-      <h1>Exploring Forward-Deployed Engineering</h1>
-      <p class="subhead">
-        NJIT Business &amp; Information Systems student connecting user needs, software decisions and checked outcomes.
-      </p>
-
-      <div class="cta-row">
-        <a class="btn primary" href="#contact">Request My Resume</a>
-        <a class="btn" href="#case-studies">View Case Studies</a>
-      </div>
-
-      <div class="proof">
-        <a href="https://github.com/ms543-create" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
-      </div>
-    </section>
-  </header>
-
-  <main class="container">
-    <section id="case-studies" class="section">
-      <h2>Case Studies</h2>
-      <article class="card">
-        <h3>Ghosts in the Gym · A Saved Basketball Play</h3>
-        <p>A recorded route becomes a ghost teammate. The app calculates the result, saves it on the server and lets the account owner find it after signing in again.</p>
-        <p><a class="btn" href="career-research.html#evidence">Read the decisions and checks</a></p>
-      </article>
-
-      <article class="card">
-        <h3>Process Improvement Snapshot (NJIT Coursework)</h3>
-        <p><strong>Problem:</strong> Analyze a real-world workflow and identify bottlenecks.</p>
-        <p><strong>Approach:</strong> Documented the process, mapped stakeholders, and proposed improvements.</p>
-        <p><strong>Tools:</strong> Structured analysis, diagrams, documentation.</p>
-        <p><strong>Outcome:</strong> Clear recommendations with measurable efficiency focus.</p>
-      </article>
-
-      <article class="card">
-        <h3>Portfolio Deployment (GitHub Pages)</h3>
-        <p><strong>Problem:</strong> Create a recruiter-friendly professional site with clear CTA.</p>
-        <p><strong>Approach:</strong> Built a lightweight static site and deployed via GitHub Pages.</p>
-        <p><strong>Tools:</strong> HTML, CSS, GitHub.</p>
-        <p><strong>Outcome:</strong> Fast loading, mobile responsive, and easy to share.</p>
-      </article>
-
-      <article class="card">
-        <h3>Retail Operations Observation (Dollar General)</h3>
-        <p><strong>Problem:</strong> Operate effectively in a fast-paced, high-volume environment.</p>
-        <p><strong>Approach:</strong> Supported daily operations and customer needs while maintaining workflow efficiency.</p>
-        <p><strong>Tools:</strong> Communication, organization, operational awareness.</p>
-        <p><strong>Outcome:</strong> Strengthened process thinking and stakeholder communication under pressure.</p>
-      </article>
-    </section>
-
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-      <ul class="grid">
-        <li class="pill">Requirements & stakeholder communication</li>
-        <li class="pill">Process mapping & systems thinking</li>
-        <li class="pill">UX research fundamentals</li>
-        <li class="pill">Documentation & presentation</li>
-        <li class="pill">HTML/CSS + GitHub basics</li>
-        <li class="pill">NJ/NYC market awareness</li>
-      </ul>
-    </section>
-
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Click below to request my resume or reach out.</p>
-      <a class="btn primary" href="mailto:YOUR_EMAIL_HERE?subject=Resume%20Request%20-%20Momo%20Sacko">Request My Resume</a>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <small>© <span id="year"></span> Momo Sacko • NJIT • NJ/NYC</small>
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="container">
+<nav class="nav" aria-label="Main navigation"><a class="logo" href="./">Momo Sacko</a>
+<div class="links"><a href="#work">Projects</a><a href="resume.html">Résumé draft</a><a href="#profiles">Profiles</a><a href="career-research.html#portfolio-draft">Review 2 record</a></div></nav>
+<nav class="layout-picker" aria-label="Compare portfolio layouts"><span>Compare layouts</span><a href="?layout=evidence" data-layout="evidence">A · Evidence overview</a><a href="?layout=projects" data-layout="projects">B · Project gallery</a></nav>
+</header>
+<main class="container portfolio">
+<section class="intro" aria-labelledby="intro-title">
+<p class="eyebrow">NJIT · Business &amp; Information Systems</p>
+<h1 id="intro-title">Connecting user needs to working software.</h1>
+<p>I’m Momo Sacko, exploring forward-deployed engineering through small applications, clear requirements and verifiable results.</p>
+<p>This draft shows a working creative application and the current proposal for a group workflow.</p>
+<p><a class="btn primary" href="resume.html">Read my résumé draft</a></p>
+<p><a href="career-research.html#plan">Read the career research behind this direction</a></p>
+</section>
+<section class="work" id="work" aria-labelledby="work-title">
+<h2 id="work-title">Projects and evidence</h2>
+<div class="project-grid">
+<article class="card">
+<p class="eyebrow">Creative project · Local app implemented</p>
+<h3>Ghosts in the Gym</h3>
+<p>Record a basketball cut, pass to your ghost teammate, and return to the saved result after signing in again.</p>
+<p><strong>My contribution.</strong> I selected the basketball concept and scope. Codex implemented and tested the app. Independent explanation and real peer feedback remain pending.</p>
+<p><strong>Checked outcome.</strong> Fifteen automated tests passed for rules, account access and persistence. The recorded-command experiment compared 15,625 route/timing pairs.</p>
+<p><a href="career-research.html#evidence">Read the creative case study</a></p>
+<p><a href="https://github.com/ms543-create/is218-game-ai-lab">Game repository and local setup</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab/actions/runs/46743893647">Test evidence</a></p>
+</article>
+<article class="card">
+<p class="eyebrow">Group project · Proposal, unfinished</p>
+<h3>Bench &amp; Bolt</h3>
+<p>A proposed repair-shop queue would let staff enter an inquiry, decide whether to accept it, and track the saved status.</p>
+<p><strong>Current contribution.</strong> An AI-assisted scope proposal is available for team discussion. Team members, customer selection, assigned implementation and a shared repository are pending.</p>
+<p><strong>Next evidence.</strong> Agree the scope and owners, then check one saved inquiry across an app restart and reject an invalid status change.</p>
+<p><a href="group-case-study.html">Read the group proposal and limits</a></p>
+<p>Shared project repository — pending team agreement.</p>
+</article>
+</div></section>
+<section class="profiles" id="profiles" aria-labelledby="profiles-title">
+<h2 id="profiles-title">Profiles and professional materials</h2>
+<p><a href="https://github.com/ms543-create">My GitHub profile</a> · <a href="https://www.linkedin.com/in/momo-sacko-b11398385">My LinkedIn profile</a> · <a href="resume.html">Résumé draft</a></p>
+<p><a href="https://github.com/ms543-create/career---portfolio">Portfolio repository</a> · <a href="https://ms543-create.github.io/is218-game-ai-lab/">Creative research site</a></p>
+<p>The résumé draft needs confirmed education dates and work-history details. The full career reflection and personal eligibility details belong in private Canvas.</p>
+</section>
+</main>
+<footer class="container footer"><a href="career-research.html#portfolio-draft">Portfolio draft record</a> · <a href="https://github.com/ms543-create/career---portfolio/issues/2">Peer review task</a></footer>
+</body></html>
