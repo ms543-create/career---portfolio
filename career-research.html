@@ -80,18 +80,27 @@
       <p><strong>Implementation.</strong> Static HTML/CSS on GitHub Pages. The public page links to source descriptions, project documentation and GitHub evidence. Personal eligibility and the full reflection stay in private Canvas. No audio is included.</p>
     </section>
 
-    <section class="section" id="evidence">
-      <h2>Ghosts in the Gym · Evidence from a small application</h2>
-      <p><strong>Problem.</strong> A player should record a basketball route, time a pass to their ghost teammate and find the saved play after signing in again.</p>
-      <p><strong>Decisions and contribution.</strong> The project owner selected the basketball concept. Codex implemented and tested the Flask/SQLite app. Five discrete steps make the rules reproducible; the server computes the result and checks the account owner. The owner’s independent code explanation and real peer feedback are still pending.</p>
-      <ul>
-        <li><strong>Requirements to implementation.</strong> Follow the <a href="https://ms543-create.github.io/is218-game-ai-lab/project-record.html#plan">five stories and design</a> to the <a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/gym/__init__.py">account and persistence implementation</a>.</li>
-        <li><strong>Reliable saved data.</strong> Follow the <a href="https://ms543-create.github.io/is218-game-ai-lab/project-record.html#integrated-build">private-history case study</a> to the <a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py">ownership, restart and duplicate-request tests</a>.</li>
-        <li><strong>Reproducible evaluation.</strong> Follow the <a href="https://ms543-create.github.io/is218-game-ai-lab/project-record.html#first-working-slice">design experiment</a> to the <a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/experiments/compare_rules.py">comparison script</a> and <a href="https://github.com/ms543-create/is218-game-ai-lab/actions/runs/46743893647">successful automated test run</a>.</li>
-      </ul>
-      <p><strong>Observed result.</strong> The game record reports 15 passing tests and 15,625 route/timing comparisons with zero outcome differences. Its working app runs locally. This case study demonstrates application testing; professional customer delivery and production ML evaluation remain evidence gaps.</p>
-      <p><strong>Learning.</strong> Checking every legal timing combination exposed a limitation: the first challenge only scores on beat five. A passing correctness check still leaves a gameplay question for a real player.</p>
-    </section>
+    <article class="section" id="evidence" aria-labelledby="creative-title">
+      <h2 id="creative-title">Ghosts in the Gym · Creative Project</h2>
+      <p>I wanted to turn a basketball cut into a timing puzzle and let players return to a play they saved. I chose the basketball concept and the five-beat scope. In the game, you record a route, pass to your ghost teammate, and save the result to your account.</p>
+      <p><a href="https://github.com/ms543-create/is218-game-ai-lab#run-the-basketball-app">Try the app locally and get setup instructions</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab">Source code</a> · <a href="https://ms543-create.github.io/is218-game-ai-lab/project-record.html#improve-and-hand-off">Review 4 handoff</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab/issues/1">GitHub peer-review task and evidence</a></p>
+
+      <h3>Live demo</h3>
+      <ol>
+        <li>Sign in with test account A. Start a play and choose Right, Up, Right, Up, Wait. Pass after beat 5 to score a ghost assist. Save the result and note its replay URL.</li>
+        <li>Sign out, sign back in as account A, and reopen the same play from private history. Change A's display name in Account and sign back in again to show that the name persists.</li>
+        <li>Sign in as test account B, save a play with different choices, and show B's own history. Open A's replay URL while signed in as B and show that it returns 404. Sign back in as A and show that A's history contains A's replay.</li>
+      </ol>
+
+      <h3>How a saved play gets back to the player</h3>
+      <p>The play form sends the five moves and pass beat to Flask. The server checks that the round belongs to the signed-in account, validates the route, computes the result, and stores it in SQLite. History queries that account's records, and opening a replay checks ownership again. A repeated save could otherwise create duplicates. The database allows one result per round, and the test suite checks simultaneous saves.</p>
+      <p><a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/gym/__init__.py">Flask and SQLite implementation</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/tests/test_gym.py">History, account, ownership, and save tests</a></p>
+
+      <h3>What changed and how I checked it</h3>
+      <p>An automated walkthrough found that an out-of-bounds move cleared all five move choices and the pass beat. The updated form keeps the choices, so a player can correct one move and save. The regression test failed before the change and passed afterward. Codex helped implement and test the game. I can show the failed and passing behavior and explain why the server owns scoring and access checks.</p>
+      <p>An AI-assisted walkthrough verified that the same replay returned after sign-out and sign-in, a second account received 404 for the first account's replay, and a display-name change persisted. All 16 tests passed. A separate comparison matched the movement lookup against conditional rules for all 15,625 route and timing combinations. <a href="https://github.com/ms543-create/is218-game-ai-lab/commit/37bf55b5533521afa6ac4a9829aaf1238bbf0055">Recovery fix and regression test</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab/actions/runs/47749300179">Passing GitHub Actions run</a> · <a href="https://github.com/ms543-create/is218-game-ai-lab/blob/main/experiments/compare_rules.py">Rule comparison</a></p>
+      <p>The linked issue records the review task and automated evidence. A classmate-authored issue, a change prompted by their feedback, and their retest still need to be documented. <a href="https://github.com/ms543-create/is218-game-ai-lab/issues/1">Review record</a></p>
+    </article>
 
     <section class="section" id="checks">
       <h2>Checks, AI review and next work</h2>
